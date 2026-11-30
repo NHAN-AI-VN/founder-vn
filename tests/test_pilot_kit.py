@@ -4,6 +4,17 @@ import re
 from pathlib import Path
 
 PILOT = Path(__file__).resolve().parent.parent / "pilot"
+DESIGN = PILOT.parent / "docs" / "founder-vn-design.md"
+
+# Pre-registered on 30/11/2026 (design Q61): the sender copies these lines verbatim, so a change
+# to any word is a change to the pilot's measurement and must show up as a red test.
+FROZEN_QUESTIONS = (
+    "1. Từ buổi gặp thứ hai đến nay, anh/chị đã làm gì cụ thể cho dự định kinh doanh này (nếu có)?",
+    "2. Hiện anh/chị dự định giá bán, địa điểm, vốn và việc mở hay không mở như thế nào? "
+    "Xin anh/chị nêu lại cả bốn mục.",
+    "3. Kế hoạch mà anh/chị nhận có ảnh hưởng đến các dự định đó không? "
+    "Nếu có, xin anh/chị nói rõ phần nào.",
+)
 
 
 def read(name: str) -> str:
@@ -30,6 +41,15 @@ def test_follow_up_questions_are_three_preregistered_and_sent_by_someone_else() 
     assert len(re.findall(r"^[123]\. ", text, re.M)) == 3
     assert "+14 ngày" in text
     assert "không phải Người hỗ trợ" in text
+
+
+def test_follow_up_questions_are_frozen_verbatim_on_30_11_2026() -> None:
+    text = read("follow-up-questions.md")
+    assert "Chốt nguyên văn ngày 30/11/2026" in text
+    lines = text.splitlines()
+    for question in FROZEN_QUESTIONS:
+        assert question in lines, question
+    assert "\n- Q61 (2026-11-30" in DESIGN.read_text(encoding="utf-8")
 
 
 def test_results_template_has_columns_and_descriptive_caveat() -> None:

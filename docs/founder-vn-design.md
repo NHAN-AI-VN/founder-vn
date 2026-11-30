@@ -208,7 +208,7 @@ bằng sub-agent của host (v1.1); `founder-offer`, `founder-brand`; đường 
 Kiro Power / Claude Code plugin; máy tính web tĩnh dùng chung công thức; mô hình tài chính bền vững
 cho dự án OSS (chưa bàn, không cần cho v1).
 
-## Phụ lục: nhật ký quyết định (Q1–Q60)
+## Phụ lục: nhật ký quyết định (Q1–Q61)
 
 Vòng 1
 
@@ -408,3 +408,10 @@ Vòng 8 (sau spec và mã; từng mục ghi ngày và chỗ phát sinh)
   của Protocol`) và `docs/agents/standards.md` (mục skill) cùng thay đổi. Ngoài phạm vi: quan sát điểm dừng mới
   với mô hình thật (walkthrough cài sạch kế tiếp, #149), ngôn ngữ của `founder-vn install` và của README ngoài
   mục `## Tiếng Việt`.
+- Q61 (2026-11-30, quyết định của operator, khi chuẩn bị #20 T19) Ba câu hỏi theo dõi trong
+  `pilot/follow-up-questions.md` chốt nguyên văn ngày 30/11/2026, trước khi tuyển người đầu tiên, đúng chữ lane
+  T03 (#4) đã soạn. File ghi ngày chốt, và `tests/test_pilot_kit.py` ghim nguyên văn ba câu, nên sửa một chữ là
+  test đỏ. Lý do: câu hỏi đăng ký trước chỉ đo được khi chữ không đổi suốt pilot (§6; rủi ro 1 ở §8); §6 cố định
+  số câu và định nghĩa "đổi quyết định" chứ không cố định lời, và việc chốt lời là câu T03 để lại cho chủ dự án
+  (mục giới hạn của `docs/evidence/issue-4-pilot-kit.md`). Sửa `pilot/follow-up-questions.md` và
+  `tests/test_pilot_kit.py` cùng thay đổi.
