@@ -58,7 +58,7 @@ Không có `migrationTimestamp`: dự án này không có migration (khác `nhan
 
 ## 4. Guards
 
-Một script, `.kiro/hooks/guard.sh`, nối vào hai chỗ: `.kiro/hooks/guard.json` (hook v1) và trường `hooks.preToolUse` của `.kiro/agents/founder-guarded.json`. **Nó chạy trên Kiro CLI [đã đo, FV-M-1] và không chạy trong sandbox Kiro Web [đã đo, FV-M-6]**: ở đó đọc `.env` và `git push origin HEAD:main --dry-run` đều đi qua. Vì vậy trên Kiro Web các luật của guard là luật lane tự giữ (comment cấp phát và tin nhắn lượt review nói rõ), lượt review Standards coi vi phạm là finding chặn, và nhánh `main` được GitHub bảo vệ (H-8) để không push thẳng được. Hợp đồng hook: exit 0 cho phép, exit 2 chặn và trả stderr cho model; mọi mã khác chỉ cảnh báo rồi **cho phép**, nên mọi đường từ chối của script đều kết bằng exit 2, kể cả lỗi nội bộ và trường hợp không tìm thấy script.
+Một script, `.kiro/hooks/guard.sh`, nối vào hai chỗ: `.kiro/hooks/guard.json` (hook v1) và hook `preToolUse` trong mảng `hooks` của `.kiro/agents/founder-guarded.json` (định dạng do Kiro CLI 2.37.1 tự nâng cấp ngày 2026-11-30, ghi dấu ở khóa `kiroUpgrade`). **Nó chạy trên Kiro CLI [đã đo, FV-M-1] và không chạy trong sandbox Kiro Web [đã đo, FV-M-6]**: ở đó đọc `.env` và `git push origin HEAD:main --dry-run` đều đi qua. Vì vậy trên Kiro Web các luật của guard là luật lane tự giữ (comment cấp phát và tin nhắn lượt review nói rõ), lượt review Standards coi vi phạm là finding chặn, và nhánh `main` được GitHub bảo vệ (H-8) để không push thẳng được. Hợp đồng hook: exit 0 cho phép, exit 2 chặn và trả stderr cho model; mọi mã khác chỉ cảnh báo rồi **cho phép**, nên mọi đường từ chối của script đều kết bằng exit 2, kể cả lỗi nội bộ và trường hợp không tìm thấy script.
 
 | Luật | Áp lên | Từ chối |
 |---|---|---|
@@ -77,7 +77,7 @@ Witness: `bash scripts/harness/witness.sh` chạy guard với các input mẫu v
 | `AGENTS.md` | Kiro Web, CLI, IDE, luôn nạp | Luật đè mặc định vendor; tín hiệu |
 | `.kiro/steering/lane-implement.md` | Kiro Web, IDE (`inclusion: always`); CLI qua agent nạp file | Quy trình lane cho Python/uv |
 | `.kiro/prompts/*.md` | Nguyên văn trong comment `/kiro` của C4 (`review-web-turn.sh` đọc từ `main`) | Hướng dẫn của reviewer, address, sync; không phải steering để Kiro Web không nạp vào task implement |
-| `.kiro/agents/founder-guarded.json` | CLI làm agent chính | `kiro-cli agent validate --path` chấp nhận [đã đo] |
+| `.kiro/agents/founder-guarded.json` | CLI làm agent chính | `kiro-cli agent validate --path` chấp nhận [đã đo; đo lại 2026-11-30 trên định dạng nâng cấp, Kiro CLI 2.37.1, exit 0] |
 | `.kiro/hooks/guard.json` và `guard.sh` | Kiro Web, IDE, CLI | Mục 4 |
 | `.kiro/skills/*` | Symlink tới `.agents/skills/*` (27 skill mattpocock, MIT, commit) | `check-skill-links.sh` kiểm; `founder-*` upstream và ID8Labs bị ignore theo tên |
 | `.githooks/post-commit`, `pre-commit` | Checkout của lane sau `install-hooks.sh` | Push từng commit trên `lane/issue-*`; `ruff format --check` file staged |

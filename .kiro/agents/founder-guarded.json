@@ -1,19 +1,41 @@
 {
   "name": "founder-guarded",
   "description": "Workspace default for interactive CLI work on founder-vn: the full toolset, the project skills, and the .kiro/hooks guard (secret paths, protected git operations, single-owner files).",
-  "tools": ["*"],
+  "tools": [
+    "*"
+  ],
   "resources": [
     "file://AGENTS.md",
     "file://docs/founder-vn-design.md",
     "skill://.kiro/skills/*/SKILL.md"
   ],
-  "hooks": {
-    "preToolUse": [
+  "hooks": [
+    {
+      "name": "preToolUse-0",
+      "trigger": "preToolUse",
+      "matcher": "*",
+      "action": {
+        "type": "command",
+        "command": "bash -c 'd=$PWD; while [ \"$d\" != / ]; do s=\"$d/.kiro/hooks/guard.sh\"; if [ -f \"$s\" ]; then exec bash \"$s\"; fi; d=$(dirname \"$d\"); done; printf \"Refused: .kiro/hooks/guard.sh not found from %s; failing closed. Blocked by .kiro/hooks/guard.sh.\\n\" \"$PWD\" >&2; exit 2'"
+      },
+      "timeout": 10
+    }
+  ],
+  "allowedTools": [],
+  "permissions": {
+    "rules": [
       {
-        "matcher": "*",
-        "command": "bash -c 'd=$PWD; while [ \"$d\" != / ]; do s=\"$d/.kiro/hooks/guard.sh\"; if [ -f \"$s\" ]; then exec bash \"$s\"; fi; d=$(dirname \"$d\"); done; printf \"Refused: .kiro/hooks/guard.sh not found from %s; failing closed. Blocked by .kiro/hooks/guard.sh.\\n\" \"$PWD\" >&2; exit 2'",
-        "timeout_ms": 10000
+        "capability": "fs_read",
+        "match": [
+          "./**"
+        ],
+        "effect": "allow"
       }
     ]
+  },
+  "kiroUpgrade": {
+    "revision": 2,
+    "fingerprint": "sha256:530edf998a43f9dd08dcb737f92228da3f8f334405f9ed95b55d0ef8c55d1ed8",
+    "source": "sha256:dd93212162aab061b7c820fbeb9e1331d64186c1e0616858acfb918b7a9fb5f0"
   }
 }
