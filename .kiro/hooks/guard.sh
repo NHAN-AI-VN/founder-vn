@@ -2,8 +2,8 @@
 # PreToolUse guard shared by every agent surface in this repository.
 #
 # Wired twice, one script: Kiro Web and the IDE run it through `.kiro/hooks/guard.json`; the
-# CLI custom agent in `.kiro/agents/founder-guarded.json` runs it through its `hooks.preToolUse`
-# entry, which also fails closed when this file cannot be found. Scope, blind spots and the
+# CLI custom agent in `.kiro/agents/founder-guarded.json` runs it through its `preToolUse` hook
+# (an entry of `hooks`), which also fails closed when this file cannot be found. Scope, blind spots and the
 # measurements behind it live in docs/agents/kiro-harness.md, section "Guards". Ported from
 # NHAN-AI-VN/nhan (.kiro/hooks/guard.sh at 8adef66b) with two additions: the model-provider and
 # PyPI credentials this project uses, and `.pypirc` as a protected path.
