@@ -168,7 +168,9 @@ cho chủ hộ; chủ hộ tự chạy CLI không phải đối tượng v1.
 - "Đổi quyết định" = một trong bốn mục baseline khác đi so với văn bản intake.
 - Dữ liệu (Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15): phiếu đồng thuận nêu rõ dữ liệu đi qua API bên
   thứ ba và công bố ẩn danh; thư mục từng người xóa sau 90 ngày trừ khi họ đồng ý giữ; chỉ công bố
-  số liệu tổng hợp trong `pilot/`.
+  số liệu tổng hợp trong `pilot/`. Ngoài số liệu tổng hợp, dữ liệu pilot chỉ được công bố ở một dạng:
+  `permits.md` ẩn danh của Chủ hộ ngành ăn uống đã đồng ý ở phụ lục riêng `pilot/consent-permits-example.md`
+  và đã duyệt bản cuối, đặt dưới `examples/` (Q62).
 - API key của chủ dự án trong pilot; sau đó mỗi người hỗ trợ mang key riêng. Tuần 2 bake-off 3 mô
   hình rẻ trên 5 persona, chọn mô hình có giọng người mua Việt tự nhiên nhất làm tham chiếu, ghi tên
   vào mọi `results.json`.
@@ -208,7 +210,7 @@ bằng sub-agent của host (v1.1); `founder-offer`, `founder-brand`; đường 
 Kiro Power / Claude Code plugin; máy tính web tĩnh dùng chung công thức; mô hình tài chính bền vững
 cho dự án OSS (chưa bàn, không cần cho v1).
 
-## Phụ lục: nhật ký quyết định (Q1–Q60)
+## Phụ lục: nhật ký quyết định (Q1–Q62)
 
 Vòng 1
 
@@ -408,3 +410,26 @@ Vòng 8 (sau spec và mã; từng mục ghi ngày và chỗ phát sinh)
   của Protocol`) và `docs/agents/standards.md` (mục skill) cùng thay đổi. Ngoài phạm vi: quan sát điểm dừng mới
   với mô hình thật (walkthrough cài sạch kế tiếp, #149), ngôn ngữ của `founder-vn install` và của README ngoài
   mục `## Tiếng Việt`.
+- Q61 (2026-11-30, quyết định của operator, khi chuẩn bị #20 T19) Ba câu hỏi theo dõi trong
+  `pilot/follow-up-questions.md` chốt nguyên văn ngày 30/11/2026, trước khi tuyển người đầu tiên, đúng chữ lane
+  T03 (#4) đã soạn. File ghi ngày chốt, và `tests/test_pilot_kit.py` ghim nguyên văn ba câu, nên sửa một chữ là
+  test đỏ. Lý do: câu hỏi đăng ký trước chỉ đo được khi chữ không đổi suốt pilot (§6; rủi ro 1 ở §8); §6 cố định
+  số câu và định nghĩa "đổi quyết định" chứ không cố định lời, và việc chốt lời là câu T03 để lại cho chủ dự án
+  (mục giới hạn của `docs/evidence/issue-4-pilot-kit.md`). Sửa `pilot/follow-up-questions.md` và
+  `tests/test_pilot_kit.py` cùng thay đổi.
+- Q62 (2026-11-30, quyết định của operator, khi chuẩn bị #20 T19, cho #113 T20c) Chủ hộ ngành ăn uống (F&B) được
+  hỏi thêm một sự đồng ý riêng và tự nguyện, bằng phụ lục `pilot/consent-permits-example.md`: cho công bố ẩn danh
+  file `permits.md` của họ dưới `examples/` làm ví dụ ngành ăn uống. Không đồng ý vẫn tham gia pilot như thường;
+  Chủ hộ ngành khác không được hỏi. Chỉ `permits.md` được công bố: không tên người, không tên cơ sở (thay bằng tên
+  mô tả tạm), không số điện thoại hay địa chỉ, không con số nào từ phần tài chính của Chủ hộ, địa điểm tới cấp
+  quận, huyện cũ như Q51. Chủ hộ duyệt bản ẩn danh cuối cùng qua Zalo trước khi công bố; không duyệt thì không
+  công bố. Rút lại thì file được gỡ khỏi bản hiện hành của repo, và phụ lục nói thẳng rằng lịch sử git và bản sao
+  đã có không thu hồi được; rút khỏi pilot cũng là rút phụ lục. Phụ lục đã ký và ảnh chụp lời duyệt được giữ ngoài
+  git đến khi file bị gỡ, rồi hủy; chọn không đồng ý, hoặc tới ngày thứ 90 kể từ buổi 2 mà file chưa công bố, thì
+  phụ lục hủy cùng `consent.md`, và `consent.md` giữ luật 90 ngày. Lý do: #113 chỉ bắt đầu khi có một Chủ hộ ngành
+  ăn uống đồng ý công bố `permits.md` (Q56), trong khi `consent.md` mục 3 chỉ hứa công bố số liệu tổng hợp; bằng
+  chứng của sự đồng ý công bố phải sống lâu hơn phiếu 90 ngày, nên nó là phụ lục riêng chứ không là một mục của
+  `consent.md`; đợt tuyển nhắm cả nhóm chủ quán (§6), nên phụ lục phải có trước người đầu tiên. Đã cân nhắc và
+  không chọn: soạn phụ lục khi tuyển được Chủ hộ ngành ăn uống, và để #113 chờ. User story 48 của spec #1 và §5
+  (một case mẫu) vẫn để lane T20c sửa, như #113 ghi. Sửa §6, `pilot/consent.md` mục 3 (một câu trỏ tới phụ lục),
+  `pilot/runbook.md` (bộ tài liệu, Buổi 1, xóa sau 90 ngày, công bố) và `tests/test_pilot_kit.py` cùng thay đổi.

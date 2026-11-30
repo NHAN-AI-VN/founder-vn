@@ -14,7 +14,7 @@ Công cụ này không phải tư vấn tài chính, thuế hay pháp lý. Kết
 
 ## 3. Công bố ẩn danh
 
-Dự án chỉ công bố số liệu tổng hợp (số lượng, tỷ lệ, khoảng giá trị theo nhóm), không công bố từng dòng của riêng anh/chị, không tên, không số điện thoại, không địa chỉ dưới cấp quận/huyện. Câu trả lời của anh/chị không được trích nguyên văn. Dự án không công bố gì cho phép nhận ra anh/chị, nhưng với người kinh doanh nhỏ, ngành kết hợp với địa bàn có thể gợi ra người quen; vì vậy chỉ công bố theo nhóm.
+Dự án chỉ công bố số liệu tổng hợp (số lượng, tỷ lệ, khoảng giá trị theo nhóm), không công bố từng dòng của riêng anh/chị, không tên, không số điện thoại, không địa chỉ dưới cấp quận/huyện. Câu trả lời của anh/chị không được trích nguyên văn. Dự án không công bố gì cho phép nhận ra anh/chị, nhưng với người kinh doanh nhỏ, ngành kết hợp với địa bàn có thể gợi ra người quen; vì vậy chỉ công bố theo nhóm. Ngoại lệ duy nhất dành cho Chủ hộ ngành ăn uống: file `permits.md` có thể được công bố ẩn danh, nhưng chỉ khi anh/chị đồng ý riêng ở phụ lục `consent-permits-example.md`.
 
 ## 4. Xóa sau 90 ngày
 

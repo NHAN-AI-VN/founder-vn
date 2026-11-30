@@ -2,6 +2,8 @@
 
 Ba câu hỏi và định nghĩa dưới đây được chốt trước khi tuyển người đầu tiên. Không đổi chữ, không thêm câu trong suốt pilot.
 
+Chốt nguyên văn ngày 30/11/2026, trước khi tuyển người đầu tiên (quyết định Q61 trong `docs/founder-vn-design.md`). `tests/test_pilot_kit.py` ghim nguyên văn ba câu, nên sửa một chữ là test đỏ.
+
 ## Định nghĩa
 
 "Đổi quyết định" = một trong bốn mục baseline khác đi so với văn bản intake (giá dự định, địa điểm, vốn, mở hay không mở).

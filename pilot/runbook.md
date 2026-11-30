@@ -2,7 +2,7 @@
 
 Dành cho người điều phối (Người hỗ trợ) chạy pilot với một Chủ hộ. Căn cứ: `docs/founder-vn-design.md` mục 6. Công cụ này không phải tư vấn tài chính, thuế hay pháp lý; nói rõ điều đó với Chủ hộ.
 
-Bộ tài liệu: `consent.md`, `baseline.md`, `follow-up-questions.md`, `results-template.md`.
+Bộ tài liệu: `consent.md`, `baseline.md`, `follow-up-questions.md`, `results-template.md`, và phụ lục `consent-permits-example.md` (chỉ cho Chủ hộ ngành ăn uống).
 
 ## Trước buổi gặp thứ nhất
 
@@ -14,10 +14,11 @@ Bộ tài liệu: `consent.md`, `baseline.md`, `follow-up-questions.md`, `result
 ## Buổi 1 (30 phút)
 
 1. Đọc và giải thích `consent.md`; Chủ hộ chọn xóa hoặc giữ sau 90 ngày, rồi ký. Không ký thì dừng, không thu thập gì.
-2. Nghe ý tưởng, lấy số liệu Chủ hộ có sẵn.
-3. Ghi `baseline.md` bằng văn bản: giá dự định, địa điểm, vốn, mở hay không mở. Chủ hộ ghi ngày và xác nhận. Chụp bản này; đó là văn bản intake.
-4. Giao phiếu khảo sát thực địa cho Chủ hộ.
-5. Ghi ngày dự kiến buổi 2 và ngày +14 sau đó.
+2. Chủ hộ ngành ăn uống: đọc và giải thích thêm phụ lục `consent-permits-example.md`; Chủ hộ đánh dấu đồng ý hoặc không đồng ý, rồi ký. Không đồng ý vẫn tham gia bình thường; không thuyết phục, không hỏi lại. Chủ hộ ngành khác: bỏ qua bước này.
+3. Nghe ý tưởng, lấy số liệu Chủ hộ có sẵn.
+4. Ghi `baseline.md` bằng văn bản: giá dự định, địa điểm, vốn, mở hay không mở. Chủ hộ ghi ngày và xác nhận. Chụp bản này; đó là văn bản intake.
+5. Giao phiếu khảo sát thực địa cho Chủ hộ.
+6. Ghi ngày dự kiến buổi 2 và ngày +14 sau đó.
 
 ## Giữa hai buổi: chạy đợt A ngoại tuyến
 
@@ -71,10 +72,11 @@ Một người khác gửi ba câu hỏi trong `follow-up-questions.md` qua Zalo
 ## Sau 90 ngày: xóa
 
 1. Đến ngày thứ 90 kể từ buổi 2, xóa toàn bộ thư mục dự án của người đó, trừ khi phiếu đồng thuận ghi "đồng ý giữ".
-2. Xóa cả ảnh chụp phiếu baseline, tin nhắn Zalo, tờ liên hệ của người gửi và bản giấy hoặc ảnh phiếu đồng thuận nếu đã lưu ngoài thư mục.
+2. Xóa cả ảnh chụp phiếu baseline, tin nhắn Zalo, tờ liên hệ của người gửi và bản giấy hoặc ảnh phiếu đồng thuận nếu đã lưu ngoài thư mục. Phụ lục `consent-permits-example.md` cũng xóa ở bước này, trừ khi Chủ hộ đã chọn đồng ý và `permits.md` của người đó đã được công bố: khi đó giữ phụ lục và ảnh chụp lời duyệt bản cuối đến khi file bị gỡ khỏi repo (phụ lục mục 5).
 3. Ghi vào sổ xóa riêng (ngoài git) mã người tham gia, ngày xóa; không ghi tên hay nội dung. Sổ xóa chỉ chứa mã nên được giữ.
-4. Khi Chủ hộ rút lại sự đồng ý, xóa ngay, không chờ 90 ngày: thư mục dự án, ảnh baseline, tờ liên hệ, phiếu đồng thuận, và dòng của người đó trong bảng làm việc `results-template.md`; tính lại số liệu tổng hợp chưa công bố. Số liệu tổng hợp đã công bố không thu hồi (nói rõ ở `consent.md` mục 6).
+4. Khi Chủ hộ rút lại sự đồng ý, xóa ngay, không chờ 90 ngày: thư mục dự án, ảnh baseline, tờ liên hệ, phiếu đồng thuận và phụ lục (nếu có), và dòng của người đó trong bảng làm việc `results-template.md`; tính lại số liệu tổng hợp chưa công bố. Số liệu tổng hợp đã công bố không thu hồi (nói rõ ở `consent.md` mục 6). Nếu `permits.md` của người đó đã công bố theo phụ lục, gỡ file khỏi repo trong thời gian sớm nhất (phụ lục mục 4).
+5. Khi `permits.md` đã công bố bị gỡ khỏi repo vì lý do khác, hủy phụ lục và ảnh chụp lời duyệt bản cuối, rồi ghi mã người tham gia và ngày hủy vào sổ xóa.
 
 ## Công bố
 
-Theo thiết kế, chỉ số liệu tổng hợp (số lượng, tỷ lệ, khoảng giá trị theo nhóm, không trích nguyên văn) và mẫu trống được đưa vào `pilot/`; bảng làm việc đã điền ở ngoài git; kết quả mô tả ở n = 20, không suy rộng.
+Theo thiết kế, chỉ số liệu tổng hợp (số lượng, tỷ lệ, khoảng giá trị theo nhóm, không trích nguyên văn) và mẫu trống được đưa vào `pilot/`; bảng làm việc đã điền ở ngoài git; kết quả mô tả ở n = 20, không suy rộng. Ngoài số liệu tổng hợp, dữ liệu pilot chỉ được công bố ở một dạng: `permits.md` ẩn danh của Chủ hộ ngành ăn uống đã chọn đồng ý ở phụ lục `consent-permits-example.md` và đã duyệt bản cuối, đặt dưới `examples/` (thiết kế Q62).
