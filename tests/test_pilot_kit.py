@@ -90,7 +90,7 @@ def test_runbook_covers_two_sessions_offline_run_pdf_root_and_deletion() -> None
 
 def test_pilot_kit_has_no_dollar_and_no_phone_numbers() -> None:
     paths = sorted(PILOT.glob("*.md"))
-    assert len(paths) == 5
+    assert len(paths) == 6
     for path in paths:
         text = path.read_text(encoding="utf-8")
         assert "$" not in text, path.name
@@ -115,3 +115,51 @@ def test_runbook_carries_pdf_export_recipe() -> None:
     after = text.split("### Xuất PDF", 1)[1]
     assert "Zalo" in after
     assert "xóa cùng thư mục dự án" in after
+
+
+def test_permits_example_addendum_is_optional_fnb_only_with_approval_withdrawal_and_retention() -> (
+    None
+):
+    # Design Q62: (a) separate and optional, F&B Owners only; (b) only permits.md, anonymised;
+    # (c) the Owner approves the final file; (d) withdrawal and what cannot be recalled;
+    # (e) the signed addendum outlives the 90-day consent form only when the Owner agreed.
+    text = read("consent-permits-example.md")
+    for needle in (
+        "ngành ăn uống",
+        "vẫn tham gia pilot",
+        "`permits.md`",
+        "`examples/`",
+        "Không file nào khác",
+        "tên cơ sở",
+        "cấp quận, huyện cũ",
+        "con số nào từ phần tài chính",
+        "bản ẩn danh cuối cùng",
+        "gỡ khỏi bản hiện hành của repo",
+        "lịch sử git",
+        "không thu hồi được",
+        "`consent.md` mục 6",
+        "giữ đến khi file bị gỡ",
+        "hủy cùng `consent.md`",
+        "Mã người tham gia",
+    ):
+        assert needle in text, needle
+    boxes = [line for line in text.splitlines() if line.startswith("- [ ] ")]
+    assert len(boxes) == 2
+    assert boxes[0].startswith("- [ ] Tôi đồng ý") and boxes[1].startswith("- [ ] Tôi không đồng ý")
+
+
+def test_consent_runbook_and_design_point_to_the_permits_example_addendum() -> None:
+    publication = read("consent.md").split("## 3.", 1)[1].split("\n## 4.", 1)[0]
+    assert "`consent-permits-example.md`" in publication and "ăn uống" in publication
+    runbook = read("runbook.md")
+    assert "`consent-permits-example.md`" in runbook.split("## Trước buổi gặp thứ nhất", 1)[0]
+    session_1 = runbook.split("## Buổi 1", 1)[1].split("\n## ", 1)[0]
+    assert "`consent-permits-example.md`" in session_1 and "ăn uống" in session_1
+    deletion = runbook.split("## Sau 90 ngày: xóa", 1)[1].split("\n## ", 1)[0]
+    assert "`consent-permits-example.md`" in deletion and "gỡ" in deletion
+    publishing = runbook.split("## Công bố", 1)[1]
+    assert "`examples/`" in publishing and "Q62" in publishing
+    design = DESIGN.read_text(encoding="utf-8")
+    assert "\n- Q62 (2026-11-30" in design
+    pilot_section = design.split("## 6. Pilot", 1)[1].split("\n## 7.", 1)[0]
+    assert "`pilot/consent-permits-example.md`" in pilot_section and "(Q62)" in pilot_section
